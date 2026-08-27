@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Member Dashboard - Library Management System{% endblock %}
+{% block content %}
+<nav class="navbar">
+    <div class="navbar-brand">📚 Library MS <span class="badge badge-member">Member</span></div>
+    <div class="navbar-user">
+        <span id="user-name"></span>
+        <button class="btn btn-outline" id="logout-btn">Logout</button>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+    <h1 class="page-title">Member Dashboard</h1>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Currently Borrowed</div>
+            <div class="stat-value" id="stat-currently-borrowed">–</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Overdue Books</div>
+            <div class="stat-value" id="stat-overdue">–</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Borrowed</div>
+            <div class="stat-value" id="stat-total-borrowed">–</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Returned Books</div>
+            <div class="stat-value" id="stat-returned">–</div>
+        </div>
+    </section>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="browse">Browse Books</button>
+        <button class="tab-btn" data-tab="borrowed">Currently Borrowed</button>
+        <button class="tab-btn" data-tab="history">Borrowing History</button>
+        <button class="tab-btn" data-tab="overdue">Overdue</button>
+    </div>
+
+    <section class="tab-panel" id="tab-browse">
+        <div class="panel">
+            <div class="filters-bar">
+                <input type="text" id="search-input" placeholder="Search by title or ISBN…">
+                <input type="text" id="category-filter" placeholder="Category">
+                <select id="author-filter"><option value="">All Authors</option></select>
+                <button class="btn btn-outline" id="filter-clear-btn">Clear</button>
+            </div>
+            <div id="books-loading" class="loading hidden">Loading books…</div>
+            <div id="books-empty" class="empty-state hidden">No books match your search.</div>
+            <div class="books-grid" id="books-grid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-borrowed">
+        <div class="panel">
+            <div id="borrowed-empty" class="empty-state hidden">You have no books currently borrowed.</div>
+            <div class="table-wrapper">
+                <table class="data-table hidden" id="borrowed-table">
+                    <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="borrowed-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-history">
+        <div class="panel">
+            <div id="history-empty" class="empty-state hidden">No borrowing history yet.</div>
+            <div class="table-wrapper">
+                <table class="data-table hidden" id="history-table">
+                    <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th></tr></thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-overdue">
+        <div class="panel">
+            <div id="overdue-empty" class="empty-state hidden">No overdue books. Great job!</div>
+            <div class="table-wrapper">
+                <table class="data-table hidden" id="overdue-table">
+                    <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Action</th></tr></thead>
+                    <tbody id="overdue-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="modal-overlay hidden" id="book-detail-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="detail-title">Book Details</h3>
+            <button class="modal-close" id="detail-close">&times;</button>
+        </div>
+        <div id="detail-body"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="detail-borrow-btn">Borrow</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/member.js' %}"></script>
+{% endblock %}
